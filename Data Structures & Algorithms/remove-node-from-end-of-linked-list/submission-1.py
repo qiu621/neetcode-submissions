@@ -1,0 +1,28 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+
+class Solution:
+    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
+        length = 0
+        curr = head
+        while curr:
+            length += 1
+            curr = curr.next
+
+        if length == 1:
+            return None
+        k = length - n
+        prev, curr = None, head
+        while k > 0:
+            prev, curr = curr, curr.next
+            k -= 1
+        if prev is None:
+            return curr.next
+        else:
+            prev.next = curr.next
+            curr.next = None
+        return head
+        
